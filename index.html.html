@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Năm Mới 2027! • Min gửi Hạnh</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Mali & Patrick Hand (hỗ trợ tiếng Việt viết tay cực đẹp) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,500;0,600;0,700;1,500&family=Patrick+Hand&display=swap" rel="stylesheet">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        /* ==================== BẢNG MÀU SCRAPBOOK GIẤY KRAFT ==================== */
+        :root {
+            --ink-brown: #4a3728;
+            --ink-light: #725845;
+            --paper-cream: #f9f3e8;
+            --paper-kraft: #efe1cc;
+            --wax-red: #c05248;
+            --sage: #9ab398;
+            --terracotta: #d48466;
+        }
+
+        body {
+            font-family: 'Patrick Hand', cursive;
+            color: var(--ink-brown);
+            overflow-x: hidden;
+            transition: background 0.9s ease, color 0.5s ease;
+        }
+
+        h1, h2, h3, .font-mali {
+            font-family: 'Mali', cursive;
+        }
+
+        /* Nền giấy kem/kraft có vân hạt nhẹ */
+        .bg-kraft-paper {
+            background-color: var(--paper-cream);
+            background-image:
+                radial-gradient(rgba(139, 109, 82, 0.09) 1px, transparent 0),
+                radial-gradient(rgba(139, 109, 82, 0.05) 1px, transparent 0),
+                linear-gradient(135deg, rgba(233, 217, 194, 0.45) 0%, rgba(249, 243, 232, 0.25) 50%, rgba(225, 206, 179, 0.48) 100%);
+            background-size: 26px 26px, 18px 18px, 100% 100%;
+            background-position: 0 0, 13px 13px, 0 0;
+        }
+
+        /* Nền bảng phấn / bầu trời đêm ấm cúng cho màn pháo hoa */
+        .bg-chalk-night {
+            background: radial-gradient(circle at top, #2c2238 0%, #1a1625 65%, #120f1a 100%);
+        }
+
+        /* Nút bấm viền nét đứt vẽ tay */
+        .btn-sketch {
+            border: 2.5px dashed var(--ink-brown);
+            box-shadow: 3px 4px 0px rgba(74, 55, 40, 0.24);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-sketch:hover {
+            transform: translate(-1px, -2px) rotate(-1deg);
+            box-shadow: 5px 6px 0px rgba(74, 55, 40, 0.3);
+        }
+        .btn-sketch:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px rgba(74, 55, 40, 0.2);
+        }
+
+        .btn-sketch-light {
+            border: 2.5px dashed #f9f3e8;
+            box-shadow: 3px 4px 0px rgba(0, 0, 0, 0.35);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+        .btn-sketch-light:hover {
+            transform: translate(-1px, -2px) rotate(1deg);
+            box-shadow: 5px 6px 0px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Tem bưu chính răng cưa "2027" */
+        .postage-stamp {
+            background: #fcf7ee;
+            border: 2px dotted #9a7b62;
+            box-shadow: 2px 2px 0px rgba(74, 55, 40, 0.14);
+        }
+
+        /* Bìa thư giấy kraft */
+        .postcard-box {
+            background-color: #efe1cc;
+            background-image: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(190,158,120,0.22) 100%);
+            border: 2px solid #c8b296;
+            box-shadow: 6px 8px 0px rgba(74, 55, 40, 0.15);
+        }
+
+        /* Hình minh họa phong thư + dấu sáp trái tim */
+        .envelope-wrapper {
+            position: relative;
+            width: 156px;
+            height: 102px;
+            margin: 0 auto 1.25rem;
+            background: #dfcab0;
+            border: 2px solid #b59775;
+            border-radius: 6px;
+            box-shadow: 0 6px 14px rgba(74, 55, 40, 0.18);
+        }
+        .envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 0;
+            border-left: 76px solid transparent;
+            border-right: 76px solid transparent;
+            border-top: 58px solid #cfb28f;
+            z-index: 2;
+        }
+        .wax-seal {
+            position: absolute;
+            top: 38px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 38px;
+            height: 38px;
+            background: var(--wax-red);
+            border: 2px solid #963931;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f9f3e8;
+            font-size: 17px;
+            box-shadow: 0 3px 8px rgba(74, 55, 40, 0.4);
+            z-index: 3;
+        }
+
+        /* Khung ảnh Polaroid cổ điển */
+        .polaroid-vintage {
+            background: #fdf9f0;
+            padding: 12px 12px 22px 12px;
+            border: 1.5px solid #d8c9b4;
+            box-shadow: 4px 8px 16px rgba(74, 55, 40, 0.18);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .polaroid-vintage:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+            box-shadow: 8px 14px 24px rgba(74, 55, 40, 0.24);
+            z-index: 25;
+        }
+
+        /* Băng dính Washi Tape kiểu xé tay */
+        .washi-tape {
+            position: absolute;
+            top: -14px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-3deg);
+            width: 102px;
+            height: 26px;
+            z-index: 15;
+            clip-path: polygon(3% 0%, 97% 4%, 100% 50%, 96% 96%, 4% 100%, 0% 48%);
+            box-shadow: 0 2px 3px rgba(74, 55, 40, 0.12);
+        }
+        .washi-sage {
+            background-color: rgba(154, 179, 152, 0.85);
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
+        }
+        .washi-terracotta {
+            background-color: rgba(212, 132, 102, 0.84);
+            background-image: repeating-linear-gradient(-45deg, transparent, transparent 6px, rgba(255,255,255,0.22) 6px, rgba(255,255,255,0.22) 10px);
+        }
+        .washi-beige {
+            background-color: rgba(219, 198, 168, 0.85);
+            background-image: radial-gradient(rgba(255,255,255,0.45) 1.5px, transparent 1.5px);
+            background-size: 10px 10px;
+        }
+
+        /* Trang giấy kẻ ngang viết tay */
+        .notebook-paper {
+            background-color: #fcf8f0;
+            background-image: repeating-linear-gradient(
+                to bottom,
+                transparent,
+                transparent 43px,
+                #dfd3c3 44px
+            );
+            border: 2px solid #c8b296;
+            box-shadow: 6px 8px 0px rgba(74, 55, 40, 0.15);
+            position: relative;
+        }
+        .notebook-paper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 34px;
+            width: 2px;
+            background: rgba(212, 132, 102, 0.45);
+        }
+
+        /* Hiệu ứng xuất hiện */
+        @keyframes popInPaper {
+            0% { opacity: 0; transform: scale(0.86) translateY(32px) rotate(var(--tw-rotate, 0deg)); }
+            70% { opacity: 1; transform: scale(1.02) translateY(-4px) rotate(var(--tw-rotate, 0deg)); }
+            100% { opacity: 1; transform: scale(1) translateY(0) rotate(var(--tw-rotate, 0deg)); }
+        }
+        .animate-pop-paper {
+            animation: popInPaper 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(-1deg); }
+            50% { transform: translateY(-6px) rotate(1deg); }
+        }
+        .animate-float-gentle {
+            animation: floatGentle 3.6s ease-in-out infinite;
+        }
+
+        @keyframes cuteBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-cute-bounce {
+            animation: cuteBounce 2s ease-in-out infinite;
+        }
+
+        .wish-line {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.75s ease, transform 0.75s ease;
+        }
+        .wish-line.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .editable-caption:focus {
+            outline: 1.5px dashed #b08968;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 6px;
+        }
+
+        /* Canvas pháo hoa toàn màn hình */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .chalk-glow {
+            text-shadow: 0 0 18px rgba(253, 224, 71, 0.45), 0 0 36px rgba(212, 132, 102, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-kraft-paper min-h-screen flex flex-col items-center justify-center relative selection:bg-[#e9d9c2] selection:text-[#4a3728]">
+
+    <!-- Canvas pháo hoa (chỉ hiện ở màn 4) -->
+    <canvas id="fireworks-canvas" class="hidden"></canvas>
+
+    <!-- Nút nhỏ góc phải trên: Tạo mã QR -->
+    <button id="open-qr-btn" class="fixed top-4 right-4 z-50 bg-[#fcf8f0] hover:bg-white text-[#4a3728] font-mali font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg btn-sketch flex items-center gap-1.5 cursor-pointer">
+        <svg class="w-4 h-4 text-[#b4654a]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm12 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V4zM3 16a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H4a1 1 0 01-1-1v-4zm13 0h1v1h-1v-1zm3 0h1v4h-4v-1h3v-3zm-3 3h1v1h-1v-1zm2-6h2v2h-2v-2zm-3 0h1v2h-1v-2z"></path>
+        </svg>
+        <span>Tạo mã QR</span>
+    </button>
+
+    <!-- Sticker trang trí vẽ tay trên nền giấy -->
+    <div id="paper-stickers" class="pointer-events-none fixed inset-0 overflow-hidden z-0 select-none">
+        <!-- Ngôi sao lấp lánh trái trên -->
+        <svg class="absolute top-10 left-6 w-8 h-8 text-[#d4a359] opacity-80" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z"/>
+        </svg>
+        <!-- Ngôi sao nhỏ phải -->
+        <svg class="absolute top-28 right-12 w-6 h-6 text-[#d48466] opacity-70 hidden sm:block" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z"/>
+        </svg>
+        <!-- Bao lì xì nhỏ trái dưới -->
+        <div class="absolute bottom-10 left-7 -rotate-12 bg-[#c85a4f] border-2 border-[#7f342d] rounded-md w-10 h-14 flex items-center justify-center shadow-md opacity-85 hidden sm:flex">
+            <div class="w-6 h-6 rounded-full bg-[#f4c95d] border border-[#b58328] flex items-center justify-center text-[10px] font-bold text-[#7f342d]">福</div>
+        </div>
+        <!-- Pháo hoa nhỏ phải dưới -->
+        <div class="absolute bottom-10 right-8 text-3xl opacity-80 rotate-12 hidden sm:block">🎇</div>
+        <!-- Trái tim nhỏ -->
+        <div class="absolute bottom-24 left-1/4 text-xl opacity-50 -rotate-12 hidden md:block">❤️</div>
+    </div>
+
+    <!-- KHUNG NỘI DUNG CHÍNH -->
+    <main class="relative z-20 w-full max-w-4xl px-4 py-12 flex flex-col items-center justify-center min-h-[85vh]">
+
+        <!-- ================= MÀN 1: PHONG THƯ CHÀO ĐÓN ================= -->
+        <section id="step-intro" class="w-full max-w-lg flex flex-col items-center text-center transition-all duration-500">
+            <div class="postcard-box relative w-full rounded-sm p-8 sm:p-10 animate-float-gentle">
+                <div class="washi-tape washi-beige"></div>
+
+                <!-- Tem bưu chính "2027" -->
+                <div class="postage-stamp absolute top-4 right-4 px-3 py-1.5 text-center rotate-6 select-none">
+                    <div class="text-[9px] tracking-widest uppercase text-[#8a6d55] font-bold">Tết Đinh Mùi</div>
+                    <div class="font-mali text-lg font-bold text-[#b4654a] leading-none">2027</div>
+                </div>
+
+                <!-- Phong thư kèm dấu sáp trái tim -->
+                <div class="envelope-wrapper mt-4">
+                    <div class="envelope-flap"></div>
+                    <div class="wax-seal">❤</div>
+                </div>
+
+                <h1 class="font-mali text-2xl sm:text-3xl font-bold text-[#4a3728] leading-snug mb-3">
+                    Chào Hạnh, Hạnh có một phong thư năm mới nè!
+                </h1>
+
+                <p class="text-lg sm:text-xl text-[#5c4639] mb-8">
+                    Hạnh bấm mở thư để đọc tiếp nha.
+                </p>
+
+                <button id="btn-start" class="animate-cute-bounce btn-sketch bg-[#d48466] hover:bg-[#c97658] text-[#fcf8f0] font-mali font-bold text-lg sm:text-xl px-7 py-3 rounded-lg inline-flex items-center gap-2 cursor-pointer">
+                    <span>Mở thư năm mới 2027</span>
+                    <span>✉️</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= MÀN 2: 2 TẤM ẢNH POLAROID ================= -->
+        <section id="step-photos" class="hidden w-full flex-col items-center text-center">
+            <div class="inline-block bg-[#efe1cc] border border-[#c8b296] px-4 py-1 text-sm font-mali font-semibold text-[#725845] -rotate-1 mb-2 shadow-sm">
+                📸 Trang 02 • Góc kỷ niệm nhỏ
+            </div>
+            <h2 class="font-mali text-3xl sm:text-4xl font-bold text-[#4a3728] mb-1">
+                2 khoảnh khắc đáng nhớ!
+            </h2>
+            <p class="text-[#725845] text-sm sm:text-base mb-8">
+                (Bấm trực tiếp vào khung ảnh hoặc nút bên dưới để đổi ảnh, bấm vào chữ để sửa chú thích nha ✏️)
+            </p>
+
+            <!-- Lưới 2 ảnh Polaroid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-10 w-full max-w-2xl mb-10 px-2">
+
+                <!-- Polaroid 1 -->
+                <div id="polaroid-1" class="polaroid-vintage relative -rotate-3 opacity-0">
+                    <div class="washi-tape washi-sage" style="transform: translateX(-50%) rotate(-5deg);"></div>
+
+                    <!-- Khung ảnh bấm trực tiếp để tải ảnh -->
+                    <label for="upload-1" class="block relative aspect-square w-full overflow-hidden bg-[#eae0d0] border border-[#ddd0be] cursor-pointer group" title="Bấm để chọn ảnh 1">
+                        <img id="img-preview-1" src="" alt="Ảnh kỷ niệm 1" class="hidden w-full h-full object-cover sepia-[0.05]">
+                        <!-- Minh họa máy ảnh cổ điển khi chưa chọn ảnh -->
+                        <div id="placeholder-1" class="w-full h-full flex flex-col items-center justify-center p-4 text-[#8a6d55] transition-transform group-hover:scale-105">
+                            <svg class="w-16 h-16 mb-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <circle cx="12" cy="13" r="3.5"></circle>
+                            </svg>
+                            <span class="font-mali text-sm font-semibold">Bấm để thêm ảnh 2021</span>
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 bg-[#fcf8f0]/95 text-[#4a3728] font-mali font-semibold text-xs px-2.5 py-1 rounded border border-dashed border-[#725845] shadow-sm">
+                            Đổi ảnh 1
+                        </span>
+                    </label>
+                    <input id="upload-1" type="file" accept="image/*" class="hidden">
+
+                    <!-- Ngày / địa điểm -->
+                    <div class="flex justify-center mt-2.5">
+                        <span class="text-xs font-mali font-bold text-[#725845] bg-[#f4ebdc] border border-[#d8c9b4] px-2.5 py-0.5 rounded-sm">
+                            2021 - Water Biz • 29/12/2021
+                        </span>
+                    </div>
+
+                    <!-- Chú thích chỉnh sửa được -->
+                    <div class="mt-2 px-1">
+                        <p contenteditable="true" spellcheck="false" class="editable-caption font-mali text-sm sm:text-base text-[#4a3728] leading-snug cursor-text" title="Bấm vào để sửa chú thích">
+                            2021: nhớ tấm hình này chứ, lúc mới gặp nhau 2 đứa hồn nhiên quá hen ✨
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div id="polaroid-2" class="polaroid-vintage relative rotate-3 opacity-0 sm:mt-6">
+                    <div class="washi-tape washi-terracotta" style="transform: translateX(-50%) rotate(4deg);"></div>
+
+                    <!-- Khung ảnh bấm trực tiếp để tải ảnh -->
+                    <label for="upload-2" class="block relative aspect-square w-full overflow-hidden bg-[#eae0d0] border border-[#ddd0be] cursor-pointer group" title="Bấm để chọn ảnh 2">
+                        <img id="img-preview-2" src="" alt="Ảnh kỷ niệm 2" class="hidden w-full h-full object-cover sepia-[0.05]">
+                        <!-- Minh họa máy ảnh cổ điển khi chưa chọn ảnh -->
+                        <div id="placeholder-2" class="w-full h-full flex flex-col items-center justify-center p-4 text-[#8a6d55] transition-transform group-hover:scale-105">
+                            <svg class="w-16 h-16 mb-2 opacity-75" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                                <circle cx="12" cy="13" r="3.5"></circle>
+                            </svg>
+                            <span class="font-mali text-sm font-semibold">Bấm để thêm ảnh 2026</span>
+                        </div>
+                        <span class="absolute bottom-2.5 right-2.5 bg-[#fcf8f0]/95 text-[#4a3728] font-mali font-semibold text-xs px-2.5 py-1 rounded border border-dashed border-[#725845] shadow-sm">
+                            Đổi ảnh 2
+                        </span>
+                    </label>
+                    <input id="upload-2" type="file" accept="image/*" class="hidden">
+
+                    <!-- Ngày / năm -->
+                    <div class="flex justify-center mt-2.5">
+                        <span class="text-xs font-mali font-bold text-[#5d7a5a] bg-[#eaf0e8] border border-[#c6d6c3] px-2.5 py-0.5 rounded-sm">
+                            2026
+                        </span>
+                    </div>
+
+                    <!-- Chú thích chỉnh sửa được -->
+                    <div class="mt-2 px-1">
+                        <p contenteditable="true" spellcheck="false" class="editable-caption font-mali text-sm sm:text-base text-[#4a3728] leading-snug cursor-text" title="Bấm vào để sửa chú thích">
+                            2026: lớn hơn trưởng thành hơn rồi nè, có nhiều thành tựu hơn, vẫn hồn nhiên nhưng hồn nhiên theo cách khác, nhưng vẫn ở cạnh nhau 🥰
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <button id="btn-to-wishes" class="btn-sketch bg-[#9ab398] hover:bg-[#89a587] text-[#283326] font-mali font-bold text-lg sm:text-xl px-8 py-3 rounded-lg inline-flex items-center gap-2 cursor-pointer">
+                <span>Đọc lời chúc tiếp nha →</span>
+            </button>
+        </section>
+
+        <!-- ================= MÀN 3: THƯ VIẾT TAY ================= -->
+        <section id="step-wishes" class="hidden w-full max-w-xl flex-col items-center text-center">
+            <div class="inline-block bg-[#efe1cc] border border-[#c8b296] px-4 py-1 text-sm font-mali font-semibold text-[#725845] rotate-1 mb-4 shadow-sm">
+                📝 Trang 03 • Lời chúc đầu năm
+            </div>
+
+            <div class="notebook-paper w-full rounded-sm pt-10 pb-8 pr-6 pl-14 text-left mb-8">
+                <div class="washi-tape washi-beige"></div>
+
+                <h2 class="font-mali text-2xl sm:text-3xl font-bold text-[#b4654a] mb-5 leading-[44px]">
+                    Gửi Hạnh năm mới 2027,
+                </h2>
+
+                <!-- Nội dung thư hiện lần lượt từng dòng -->
+                <div class="space-y-2 text-xl sm:text-2xl text-[#4a3728]">
+                    <p id="wish-1" class="wish-line leading-[44px]">
+                        Trải qua 1 năm đầy thử thách, nhiều khó khăn, vui có buồn có nhưng Min vẫn mong sẽ được đồng hành cùng Hạnh và 2 đứa vẫn luôn yêu thương nhau.
+                    </p>
+                    <p id="wish-2" class="wish-line leading-[44px]">
+                        Mong năm 2027 2 mình sẽ gặt hái được nhiều thành công hơn, thuận lợi công việc, tiền bạc, sức khỏe.
+                    </p>
+                    <p id="wish-3" class="wish-line leading-[44px] font-mali font-bold text-[#b4654a]">
+                        Iuuuu Hạnh nhiềuuu! ❤️
+                    </p>
+                </div>
+
+                <!-- Chữ ký -->
+                <div id="wish-sig" class="wish-line mt-6 text-right font-mali italic text-sm sm:text-base text-[#725845]">
+                    Từ Min gửi Hạnh • Tết Đinh Mùi 2027 🎉
+                </div>
+            </div>
+
+            <button id="btn-to-fireworks" class="btn-sketch bg-[#d48466] hover:bg-[#c97658] text-[#fcf8f0] font-mali font-bold text-xl px-8 py-3 rounded-lg inline-flex items-center gap-2 cursor-pointer">
+                <span>Xem pháo hoa nào! 🎆</span>
+            </button>
+        </section>
+
+        <!-- ================= MÀN 4: PHÁO HOA RỰC RỠ ================= -->
+        <section id="step-fireworks" class="hidden w-full flex-col items-center justify-center text-center relative z-30 min-h-[70vh]">
+            <div class="animate-float-gentle mb-3 text-6xl select-none">
+                ✨
+            </div>
+
+            <h1 class="font-mali text-4xl sm:text-6xl font-bold text-[#f9f3e8] chalk-glow mb-4 leading-tight">
+                Chúc Mừng <br class="sm:hidden"> Năm Mới 2027!
+            </h1>
+
+            <p class="text-[#e9d9c2] text-xl sm:text-3xl font-mali max-w-md mb-10">
+                Min gửi Hạnh • Mãi bên nhau nha ❤️
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <button id="btn-more-fireworks" class="btn-sketch-light bg-[#d48466] hover:bg-[#c97658] text-[#fcf8f0] font-mali font-bold text-lg px-6 py-2.5 rounded-lg cursor-pointer">
+                    Bắn thêm pháo!
+                </button>
+                <button id="btn-restart" class="btn-sketch-light bg-[#2c2238]/85 hover:bg-[#3a2d4a] text-[#f9f3e8] font-mali font-bold text-lg px-6 py-2.5 rounded-lg cursor-pointer">
+                    Xem lại từ đầu
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODAL TẠO MÃ QR (KIỂU GIẤY GHI CHÚ) ================= -->
+    <div id="qr-modal" class="fixed inset-0 z-50 bg-[#1a1625]/60 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-[#fcf8f0] border-2 border-[#c8b296] shadow-2xl rounded-sm p-6 sm:p-7 max-w-sm w-full text-center relative animate-pop-paper">
+            <div class="washi-tape washi-sage"></div>
+
+            <button id="close-qr-btn" class="absolute top-3 right-3 text-[#725845] hover:text-[#4a3728] bg-[#efe1cc] hover:bg-[#e5d4bb] rounded-full p-1.5 transition-colors cursor-pointer" aria-label="Đóng">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <h3 class="font-mali text-2xl font-bold text-[#4a3728] mt-2 mb-1">Tạo mã QR gửi Hạnh</h3>
+            <p class="text-[#725845] text-sm mb-4">Dán đường link trang web vào đây để tạo mã QR nha!</p>
+
+            <div class="flex gap-2 mb-4">
+                <input id="qr-url-input" type="text" placeholder="Dán link vào đây..." class="flex-1 px-3 py-2 rounded border-2 border-[#c8b296] bg-white focus:border-[#b4654a] focus:outline-none text-sm text-[#4a3728]">
+                <button id="generate-qr-btn" class="btn-sketch bg-[#d48466] text-[#fcf8f0] font-mali font-bold text-sm px-4 py-1.5 rounded cursor-pointer">
+                    Tạo
+                </button>
+            </div>
+
+            <!-- Khu vực hiển thị ảnh QR -->
+            <div class="flex flex-col items-center justify-center bg-[#f9f3e8] p-4 rounded border-2 border-dashed border-[#c8b296] mb-4">
+                <img id="qr-image" src="" alt="Mã QR Chúc Mừng Năm Mới 2027" class="w-44 h-44 bg-white p-2 rounded shadow-sm object-contain">
+                <span class="text-xs text-[#725845] mt-2">Quét để mở thư Năm Mới 2027 ✉️</span>
+            </div>
+
+            <a id="download-qr-link" href="#" download="QR-Nam-Moi-2027.png" class="w-full btn-sketch bg-[#9ab398] hover:bg-[#89a587] text-[#283326] font-mali font-bold py-2.5 rounded flex items-center justify-center gap-2 cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                Tải mã QR về máy
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // ==================== THAM CHIẾU PHẦN TỬ ====================
+        const body = document.body;
+        const paperStickers = document.getElementById('paper-stickers');
+        const stepIntro = document.getElementById('step-intro');
+        const stepPhotos = document.getElementById('step-photos');
+        const stepWishes = document.getElementById('step-wishes');
+        const stepFireworks = document.getElementById('step-fireworks');
+        const canvas = document.getElementById('fireworks-canvas');
+        const ctx = canvas.getContext('2d');
+
+        const btnStart = document.getElementById('btn-start');
+        const btnToWishes = document.getElementById('btn-to-wishes');
+        const btnToFireworks = document.getElementById('btn-to-fireworks');
+        const btnMoreFireworks = document.getElementById('btn-more-fireworks');
+        const btnRestart = document.getElementById('btn-restart');
+
+        const polaroid1 = document.getElementById('polaroid-1');
+        const polaroid2 = document.getElementById('polaroid-2');
+
+        let fireworksActive = false;
+        let animationFrameId = null;
+        let fireworksInterval = null;
+        let particles = [];
+        let rockets = [];
+
+        // Bảng màu ấm cúng cho pháo hoa & confetti
+        const warmColors = ['#f4c95d', '#e08e6d', '#a5c9a8', '#f2b8c6', '#f9f3e8'];
+
+        // ==================== CHUYỂN MÀN HÌNH ====================
+        btnStart.addEventListener('click', () => {
+            stepIntro.classList.add('hidden');
+            stepPhotos.classList.remove('hidden');
+            stepPhotos.classList.add('flex');
+
+            polaroid1.classList.remove('animate-pop-paper');
+            polaroid2.classList.remove('animate-pop-paper');
+            polaroid1.style.opacity = '0';
+            polaroid2.style.opacity = '0';
+
+            setTimeout(() => polaroid1.classList.add('animate-pop-paper'), 120);
+            setTimeout(() => polaroid2.classList.add('animate-pop-paper'), 500);
+
+            if (typeof confetti === 'function') {
+                confetti({ particleCount: 40, spread: 65, origin: { y: 0.6 }, colors: warmColors });
+            }
+        });
+
+        btnToWishes.addEventListener('click', () => {
+            stepPhotos.classList.add('hidden');
+            stepPhotos.classList.remove('flex');
+            stepWishes.classList.remove('hidden');
+            stepWishes.classList.add('flex');
+
+            const ids = ['wish-1', 'wish-2', 'wish-3', 'wish-sig'];
+            ids.forEach(id => document.getElementById(id)?.classList.remove('visible'));
+
+            ids.forEach((id, i) => {
+                setTimeout(() => {
+                    document.getElementById(id)?.classList.add('visible');
+                }, 280 + i * 750);
+            });
+        });
+
+        btnToFireworks.addEventListener('click', () => {
+            stepWishes.classList.add('hidden');
+            stepWishes.classList.remove('flex');
+            stepFireworks.classList.remove('hidden');
+            stepFireworks.classList.add('flex');
+
+            body.classList.remove('bg-kraft-paper');
+            body.classList.add('bg-chalk-night');
+            paperStickers.classList.add('hidden');
+            canvas.classList.remove('hidden');
+
+            startFireworks();
+        });
+
+        btnMoreFireworks.addEventListener('click', () => {
+            launchRocket();
+            launchRocket();
+            fireConfettiBurst();
+        });
+
+        btnRestart.addEventListener('click', () => {
+            stopFireworks();
+            body.classList.remove('bg-chalk-night');
+            body.classList.add('bg-kraft-paper');
+            paperStickers.classList.remove('hidden');
+            canvas.classList.add('hidden');
+
+            stepFireworks.classList.add('hidden');
+            stepFireworks.classList.remove('flex');
+            stepIntro.classList.remove('hidden');
+        });
+
+        // ==================== TẢI & THAY THẾ 2 ẢNH POLAROID ====================
+        function setupImageUpload(inputId, previewId, placeholderId) {
+            const input = document.getElementById(inputId);
+            const preview = document.getElementById(previewId);
+            const placeholder = document.getElementById(placeholderId);
+
+            input.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    preview.src = ev.target.result;
+                    preview.classList.remove('hidden');
+                    placeholder.classList.add('hidden');
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        setupImageUpload('upload-1', 'img-preview-1', 'placeholder-1');
+        setupImageUpload('upload-2', 'img-preview-2', 'placeholder-2');
+
+        // ==================== HIỆU ỨNG PHÁO HOA CANVAS ====================
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Rocket {
+            constructor() {
+                this.x = Math.random() * canvas.width * 0.8 + canvas.width * 0.1;
+                this.y = canvas.height;
+                this.targetY = Math.random() * canvas.height * 0.38 + canvas.height * 0.14;
+                this.speed = Math.random() * 3.5 + 6.5;
+                this.color = warmColors[Math.floor(Math.random() * warmColors.length)];
+                this.exploded = false;
+            }
+            update() {
+                this.y -= this.speed;
+                if (this.y <= this.targetY) {
+                    this.explode();
+                    this.exploded = true;
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, 2.8, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+            }
+            explode() {
+                const count = 46 + Math.floor(Math.random() * 20);
+                for (let i = 0; i < count; i++) {
+                    particles.push(new Particle(this.x, this.y, this.color));
+                }
+            }
+        }
+
+        class Particle {
+            constructor(x, y, color) {
+                this.x = x;
+                this.y = y;
+                this.color = color;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 4.6 + 1.2;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.alpha = 1;
+                this.decay = Math.random() * 0.014 + 0.01;
+                this.gravity = 0.055;
+                this.radius = Math.random() * 2.5 + 1.5;
+            }
+            update() {
+                this.vx *= 0.98;
+                this.vy *= 0.98;
+                this.vy += this.gravity;
+                this.x += this.vx;
+                this.y += this.vy;
+                this.alpha -= this.decay;
+            }
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, this.alpha);
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        function launchRocket() {
+            rockets.push(new Rocket());
+        }
+
+        function fireConfettiBurst() {
+            if (typeof confetti === 'function') {
+                confetti({
+                    particleCount: 55,
+                    spread: 80,
+                    origin: { x: Math.random() * 0.6 + 0.2, y: 0.6 },
+                    colors: warmColors
+                });
+            }
+        }
+
+        function animateFireworks() {
+            if (!fireworksActive) return;
+
+            ctx.fillStyle = 'rgba(26, 22, 37, 0.24)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            for (let i = rockets.length - 1; i >= 0; i--) {
+                rockets[i].update();
+                rockets[i].draw();
+                if (rockets[i].exploded) rockets.splice(i, 1);
+            }
+
+            for (let i = particles.length - 1; i >= 0; i--) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].alpha <= 0) particles.splice(i, 1);
+            }
+
+            animationFrameId = requestAnimationFrame(animateFireworks);
+        }
+
+        function startFireworks() {
+            resizeCanvas();
+            fireworksActive = true;
+            rockets = [];
+            particles = [];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            launchRocket();
+            setTimeout(launchRocket, 350);
+            fireConfettiBurst();
+            animateFireworks();
+
+            fireworksInterval = setInterval(() => {
+                launchRocket();
+                if (Math.random() > 0.55) setTimeout(launchRocket, 280);
+                if (Math.random() > 0.65) fireConfettiBurst();
+            }, 950);
+        }
+
+        function stopFireworks() {
+            fireworksActive = false;
+            clearInterval(fireworksInterval);
+            cancelAnimationFrame(animationFrameId);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // ==================== MODAL TẠO MÃ QR (API QRSERVER) ====================
+        const openQrBtn = document.getElementById('open-qr-btn');
+        const closeQrBtn = document.getElementById('close-qr-btn');
+        const qrModal = document.getElementById('qr-modal');
+        const qrUrlInput = document.getElementById('qr-url-input');
+        const generateQrBtn = document.getElementById('generate-qr-btn');
+        const qrImage = document.getElementById('qr-image');
+        const downloadQrLink = document.getElementById('download-qr-link');
+
+        function updateQRCode(url) {
+            const target = encodeURIComponent(url || window.location.href);
+            const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&color=4a3728&bgcolor=ffffff&data=${target}`;
+            qrImage.src = qrApiUrl;
+            downloadQrLink.href = qrApiUrl;
+        }
+
+        openQrBtn.addEventListener('click', () => {
+            qrModal.classList.remove('hidden');
+            qrModal.classList.add('flex');
+            const defaultUrl = window.location.href.startsWith('http')
+                ? window.location.href
+                : 'https://example.com/chuc-mung-nam-moi-2027';
+            if (!qrUrlInput.value) qrUrlInput.value = defaultUrl;
+            updateQRCode(qrUrlInput.value);
+        });
+
+        closeQrBtn.addEventListener('click', () => {
+            qrModal.classList.add('hidden');
+            qrModal.classList.remove('flex');
+        });
+
+        qrModal.addEventListener('click', (e) => {
+            if (e.target === qrModal) {
+                qrModal.classList.add('hidden');
+                qrModal.classList.remove('flex');
+            }
+        });
+
+        generateQrBtn.addEventListener('click', () => {
+            const url = qrUrlInput.value.trim();
+            if (url) updateQRCode(url);
+        });
+    </script>
+</body>
+</html>
