@@ -12,7 +12,7 @@
     h1,h2,h3,.font-mali{font-family:'Mali',cursive}
     .night{background:#1a1625;color:#f9f3e8}
     .card{background:#efe1cc;border:2px solid #c8b296;box-shadow:6px 8px 0 rgba(74,55,40,.15)}
-    .polaroid{background:#fdf9f0;padding:12px 12px 20px;border:1.5px solid #d8c9b4;box-shadow:4px 8px 16px rgba(74,55,40,.18)}
+    .polaroid{background:#fdf9f0;padding:12px 12px 20px;border:1.5px solid #d8c9b4;box-shadow:4px 8px 16px rgba(74,55,40,.18);color:#4a3728}
     .paper{background:#fcf8f0;border:2px solid #c8b296;box-shadow:6px 8px 0 rgba(74,55,40,.15)}
     .btn{border:2px dashed #4a3728;box-shadow:3px 4px 0 rgba(74,55,40,.24)}
     #fx{position:fixed;inset:0;pointer-events:none;z-index:10}
@@ -32,19 +32,15 @@
       <h2 class="text-3xl font-bold mb-6">2 khoảnh khắc đáng nhớ!</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-2xl mb-8">
         <div class="polaroid -rotate-2">
-          <label class="block relative aspect-square overflow-hidden bg-[#eae0d0] cursor-pointer">
-            <img id="img1" src="./anh-2021.jpg" alt="anh-2021.jpg" class="w-full h-full object-cover">
-            <span class="absolute bottom-2 right-2 bg-[#fcf8f0] text-xs px-2 py-1 border border-dashed">Đổi ảnh 1</span>
-            <input id="up1" type="file" accept="image/*" class="hidden">
-          </label>
+          <div class="aspect-square overflow-hidden bg-[#eae0d0]">
+            <img src="./anh-2021.jpg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/tranngocminh14042000-maker/tet-hanh-min/main/anh-2021.jpg'" alt="Ảnh năm 2021" class="w-full h-full object-cover">
+          </div>
           <p class="mt-3 font-mali text-sm">2021: nhớ tấm hình này chứ, lúc mới gặp nhau 2 đứa hồn nhiên quá hen ✨</p>
         </div>
         <div class="polaroid rotate-2">
-          <label class="block relative aspect-square overflow-hidden bg-[#eae0d0] cursor-pointer">
-            <img id="img2" src="./anh-2026.jpg" alt="anh-2026.jpg" class="w-full h-full object-cover">
-            <span class="absolute bottom-2 right-2 bg-[#fcf8f0] text-xs px-2 py-1 border border-dashed">Đổi ảnh 2</span>
-            <input id="up2" type="file" accept="image/*" class="hidden">
-          </label>
+          <div class="aspect-square overflow-hidden bg-[#eae0d0]">
+            <img src="./anh-2026.jpg" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/tranngocminh14042000-maker/tet-hanh-min/main/anh-2026.jpg'" alt="Ảnh năm 2026" class="w-full h-full object-cover">
+          </div>
           <p class="mt-3 font-mali text-sm">2026: lớn hơn trưởng thành hơn rồi nè, vẫn ở cạnh nhau 🥰</p>
         </div>
       </div>
@@ -72,24 +68,18 @@
   </main>
 
   <script>
+    const $ = id => document.getElementById(id);
     const fireConfetti = opts => { if (typeof confetti === 'function') confetti(opts); };
     const show = id => ['s1','s2','s3','s4'].forEach(k => {
-      const el = document.getElementById(k);
-      el.classList.toggle('hidden', k !== id);
-      el.classList.toggle('flex', k === id && k !== 's1');
+      $(k).classList.toggle('hidden', k !== id);
+      $(k).classList.toggle('flex', k === id && k !== 's1');
     });
-    openBtn.onclick = () => { show('s2'); fireConfetti({particleCount:45,spread:70}); };
-    toWishes.onclick = () => show('s3');
-    toFx.onclick = () => { show('s4'); document.body.classList.add('night'); startFx(); };
-    restart.onclick = () => { stopFx(); document.body.classList.remove('night'); show('s1'); };
+    $('openBtn').onclick = () => { show('s2'); fireConfetti({particleCount:45,spread:70}); };
+    $('toWishes').onclick = () => show('s3');
+    $('toFx').onclick = () => { show('s4'); document.body.classList.add('night'); startFx(); };
+    $('restart').onclick = () => { stopFx(); document.body.classList.remove('night'); show('s1'); };
 
-    const bindImg = (up, img) => up.onchange = e => {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader(); r.onload = ev => img.src = ev.target.result; r.readAsDataURL(f);
-    };
-    bindImg(up1, img1); bindImg(up2, img2);
-
-    const c = document.getElementById('fx'), ctx = c.getContext('2d');
+    const c = $('fx'), ctx = c.getContext('2d');
     let parts = [], timer = null, raf = null;
     const resize = () => { c.width = innerWidth; c.height = innerHeight; };
     addEventListener('resize', resize); resize();
@@ -99,14 +89,15 @@
       for (let i=0;i<36;i++){const a=Math.random()*Math.PI*2,s=Math.random()*5+1;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,a:1,col:colors[i%colors.length]});}
     }
     function loop(){
+      ctx.globalAlpha=1;
       ctx.fillStyle='rgba(26,22,37,.22)'; ctx.fillRect(0,0,c.width,c.height);
       parts = parts.filter(p=>p.a>0.02);
-      parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.a-=.018;ctx.globalAlpha=p.a;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();});
+      parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.06;p.a-=.018;ctx.globalAlpha=Math.max(p.a,0);ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();});
       raf = requestAnimationFrame(loop);
     }
     function startFx(){stopFx();c.classList.remove('hidden');burst();timer=setInterval(burst,900);loop();}
     function stopFx(){clearInterval(timer);cancelAnimationFrame(raf);parts=[];ctx.clearRect(0,0,c.width,c.height);c.classList.add('hidden');}
-    moreFx.onclick = () => { burst(); burst(); fireConfetti({particleCount:60,spread:85}); };
+    $('moreFx').onclick = () => { burst(); burst(); fireConfetti({particleCount:60,spread:85}); };
   </script>
 </body>
 </html>
