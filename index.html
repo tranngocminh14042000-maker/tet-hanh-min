@@ -25,7 +25,7 @@
     <section id="s1" class="card max-w-lg mx-auto p-8 rounded">
       <h1 class="text-3xl font-bold mb-3">Chào Hạnh, có phong thư năm mới nè!</h1>
       <p class="text-xl text-[#5c4639] mb-6">Bấm mở thư để đọc tiếp nha.</p>
-      <button id="openBtn" class="btn bg-[#d48466] text-[#fcf8f0] font-mali font-bold text-lg px-7 py-3 rounded">Mở thư năm mới 2027 ✉️</button>
+      <button id="openBtn" type="button" class="btn bg-[#d48466] text-[#fcf8f0] font-mali font-bold text-lg px-7 py-3 rounded">Mở thư năm mới 2027 ✉️</button>
     </section>
 
     <section id="s2" class="hidden flex-col items-center">
@@ -48,7 +48,7 @@
           <p class="mt-3 font-mali text-sm">2026: lớn hơn trưởng thành hơn rồi nè, vẫn ở cạnh nhau 🥰</p>
         </div>
       </div>
-      <button id="toWishes" class="btn bg-[#9ab398] text-[#283326] font-mali font-bold text-lg px-7 py-3 rounded">Đọc lời chúc tiếp nha →</button>
+      <button id="toWishes" type="button" class="btn bg-[#9ab398] text-[#283326] font-mali font-bold text-lg px-7 py-3 rounded">Đọc lời chúc tiếp nha →</button>
     </section>
 
     <section id="s3" class="hidden flex-col items-center max-w-xl mx-auto">
@@ -58,26 +58,27 @@
         <p class="text-xl mb-3">Mong năm 2027 2 mình gặt hái nhiều thành công, thuận lợi công việc, tiền bạc, sức khỏe.</p>
         <p class="text-2xl font-bold text-[#b4654a]">Iuuuu Hạnh nhiềuuu! ❤️</p>
       </div>
-      <button id="toFx" class="btn bg-[#d48466] text-[#fcf8f0] font-mali font-bold text-lg px-7 py-3 rounded">Xem pháo hoa nào! 🎆</button>
+      <button id="toFx" type="button" class="btn bg-[#d48466] text-[#fcf8f0] font-mali font-bold text-lg px-7 py-3 rounded">Xem pháo hoa nào! 🎆</button>
     </section>
 
     <section id="s4" class="hidden flex-col items-center py-12">
       <h1 class="text-5xl font-bold mb-4">Chúc Mừng Năm Mới 2027!</h1>
       <p class="text-2xl mb-8">Min gửi Hạnh • Mãi bên nhau nha ❤️</p>
       <div class="flex gap-4 justify-center">
-        <button id="moreFx" class="btn bg-[#d48466] text-[#fcf8f0] font-mali font-bold px-6 py-2.5 rounded">Bắn thêm pháo!</button>
-        <button id="restart" class="btn bg-[#fcf8f0] text-[#4a3728] font-mali font-bold px-6 py-2.5 rounded">Xem lại từ đầu</button>
+        <button id="moreFx" type="button" class="btn bg-[#d48466] text-[#fcf8f0] font-mali font-bold px-6 py-2.5 rounded">Bắn thêm pháo!</button>
+        <button id="restart" type="button" class="btn bg-[#fcf8f0] text-[#4a3728] font-mali font-bold px-6 py-2.5 rounded">Xem lại từ đầu</button>
       </div>
     </section>
   </main>
 
   <script>
+    const fireConfetti = opts => { if (typeof confetti === 'function') confetti(opts); };
     const show = id => ['s1','s2','s3','s4'].forEach(k => {
       const el = document.getElementById(k);
       el.classList.toggle('hidden', k !== id);
       el.classList.toggle('flex', k === id && k !== 's1');
     });
-    openBtn.onclick = () => { show('s2'); confetti?.({particleCount:45,spread:70}); };
+    openBtn.onclick = () => { show('s2'); fireConfetti({particleCount:45,spread:70}); };
     toWishes.onclick = () => show('s3');
     toFx.onclick = () => { show('s4'); document.body.classList.add('night'); startFx(); };
     restart.onclick = () => { stopFx(); document.body.classList.remove('night'); show('s1'); };
@@ -105,7 +106,7 @@
     }
     function startFx(){stopFx();c.classList.remove('hidden');burst();timer=setInterval(burst,900);loop();}
     function stopFx(){clearInterval(timer);cancelAnimationFrame(raf);parts=[];ctx.clearRect(0,0,c.width,c.height);c.classList.add('hidden');}
-    moreFx.onclick = () => { burst(); burst(); confetti?.({particleCount:60,spread:85}); };
+    moreFx.onclick = () => { burst(); burst(); fireConfetti({particleCount:60,spread:85}); };
   </script>
 </body>
 </html>
